@@ -44,21 +44,18 @@ export function seedDatabase(): void {
       );
     }
 
-    // 2. Levels (4 CEFR-aligned levels)
+    // 2. Levels (3 proficiency levels: Beginner, Intermediate, Advanced)
     const insertLevel = db.prepare(
       'INSERT INTO Levels (LevelName, Description, SortOrder) VALUES (?, ?, ?)'
     );
     const levelBeginner = Number(
-      insertLevel.run('Beginner (A1-A2)', 'Foundational vocabulary, everyday phrases, and core sentence grammar.', 1).lastInsertRowid
+      insertLevel.run('Beginner', 'Foundational vocabulary, everyday phrases, and core sentence grammar (A1-A2).', 1).lastInsertRowid
     );
     const levelIntermediate = Number(
-      insertLevel.run('Intermediate (B1)', 'Fluent conversation, structured paragraph writing, and practical listening.', 2).lastInsertRowid
-    );
-    const levelUpper = Number(
-      insertLevel.run('Upper-Intermediate (B2)', 'Professional communication, nuanced idioms, and analytical reading.', 3).lastInsertRowid
+      insertLevel.run('Intermediate', 'Fluent conversation, structured paragraph writing, and practical listening (B1-B2).', 2).lastInsertRowid
     );
     const levelAdvanced = Number(
-      insertLevel.run('Advanced (C1-C2)', 'Academic rhetoric, persuasive debate, and IELTS/Cambridge mastery.', 4).lastInsertRowid
+      insertLevel.run('Advanced', 'Executive communication, academic rhetoric, debate, and IELTS/Cambridge mastery (C1-C2).', 3).lastInsertRowid
     );
 
     // 3. Courses (6 courses spread across the levels and 2 instructors)
@@ -106,7 +103,7 @@ export function seedDatabase(): void {
       insertCourse.run(
         'Business English & Executive Communication',
         'Write crisp workplace emails, lead structured meetings, and deliver persuasive client presentations.',
-        levelUpper,
+        levelAdvanced,
         marcusId,
         '2026-09-09 09:00:00'
       ).lastInsertRowid
@@ -507,7 +504,7 @@ export function seedDatabase(): void {
       [studentIds[2], 'Great work! You scored 100/100 on "Phrasal Verbs & Fluency Checkpoint".', '2026-11-15 14:25:00', 'Read'],
       [eleanorId, 'Elena Petrova submitted "IELTS Task 2 Argument Essay" for review.', '2026-12-08 13:45:00', 'Unread'],
       [marcusId, 'Liam Chen submitted "Phrasal Verbs in Context" for review.', '2026-12-08 16:50:00', 'Unread'],
-      [adminId, 'Fall/Winter term enrollment reached 23 active course enrollments across 4 CEFR levels.', '2026-12-09 09:00:00', 'Unread'],
+      [adminId, 'Fall/Winter term enrollment reached 23 active course enrollments across 3 proficiency levels.', '2026-12-09 09:00:00', 'Unread'],
     ];
     for (const row of notificationsSeed) {
       insertNotification.run(...row);
